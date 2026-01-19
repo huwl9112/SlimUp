@@ -1,0 +1,96 @@
+# 本地开发配置 - 使用H2内存数据库
+server:
+  port: 8080
+
+spring:
+  # H2内存数据库（本地开发用）
+  datasource:
+    url: jdbc:h2:mem:slimup;DB_CLOSE_DELAY=-1;MODE=MySQL
+    username: sa
+    password: 
+    driver-class-name: org.h2.Driver
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    database: h2
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  
+  # 禁用Redis，使用内存缓存
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+# SMS Configuration
+sms:
+  enabled: true
+  script:
+    path: /media/vdb/spec-kit/SlimUp/slimup-server/src/main/resources/send_msg.sh
+  template: 【瘦了么】您的验证码是：%s，5分钟内有效，请勿泄露给他人。
+
+# JWT Configuration  
+jwt:
+  secret: dev-secret-key-for-testing-only-change-in-production
+  expiration: 2592000000
+
+# WeChat Mini Program Configuration
+wechat:
+  appid: wx5276c887f69078d4
+  secret: 5b078661ab8d36fb173bcd97945fa395
+
+# Mock Aliyun services
+aliyun:
+  access-key-id: 
+  access-key-secret: 
+  sms:
+    sign-name: 瘦了么
+    template-code: SMS_TEST
+  oss:
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    bucket: slimup-dev
+  face:
+    endpoint: facebody.cn-shanghai.aliyuncs.com
+  voice:
+    called-show-number: 
+    tts-code: TTS_TEST
+
+alipay:
+  app-id: 
+  private-key: 
+  alipay-public-key: 
+  notify-url: http://localhost:8080/v1/plan/payment/callback
+
+getui:
+  app-id: 
+  app-key: 
+  master-secret: 
+
+app:
+  deposit-amount: 100.00
+  plan-duration-days: 30
+  goal-achievement-rate: 0.80
+  excellent-achievement-rate: 1.20
+  max-reminder-calls: 3
+  reminder-call-interval: 30
+  reminder-start-hour: 8
+  reminder-end-hour: 22
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.slimup: DEBUG

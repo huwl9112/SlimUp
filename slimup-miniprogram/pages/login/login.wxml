@@ -1,0 +1,77 @@
+<!--pages/login/login.wxml-->
+<view class="login-page">
+  <!-- Logo区域 -->
+  <view class="logo-section">
+    <view class="logo">🏃</view>
+    <view class="app-name">瘦了么</view>
+    <view class="slogan">科学减重，遇见更好的自己</view>
+  </view>
+
+  <!-- 登录区域 -->
+  <view class="login-section">
+    <view class="login-tips">
+      <text class="icon">📱</text>
+      <text>微信一键登录，快速开始</text>
+    </view>
+
+    <!-- 微信授权登录按钮 -->
+    <button 
+      class="btn-login" 
+      open-type="getPhoneNumber" 
+      bindgetphonenumber="getPhoneNumber"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      <text wx:if="{{!loading}}">微信一键登录</text>
+      <text wx:else>登录中...</text>
+    </button>
+
+    <!-- 协议勾选 -->
+    <view class="agreement-section">
+      <view class="checkbox-wrapper" bindtap="toggleAgree">
+        <view class="checkbox {{agreed ? 'checked' : ''}}">
+          <text wx:if="{{agreed}}">✓</text>
+        </view>
+      </view>
+      <view class="agreement-text">
+        <text>我已阅读并同意</text>
+        <text class="link" bindtap="viewAgreement">《用户服务协议》</text>
+        <text>和</text>
+        <text class="link" bindtap="viewPrivacy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能介绍 -->
+  <view class="features-section">
+    <view class="feature-item">
+      <view class="feature-icon">📸</view>
+      <view class="feature-text">
+        <view class="feature-title">每日打卡</view>
+        <view class="feature-desc">记录减重过程</view>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">🎯</view>
+      <view class="feature-text">
+        <view class="feature-title">目标追踪</view>
+        <view class="feature-desc">科学监督减重</view>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">🏆</view>
+      <view class="feature-text">
+        <view class="feature-title">激励奖励</view>
+        <view class="feature-desc">达标获得奖励</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- Loading遮罩 -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-content">
+    <view class="loading-spinner"></view>
+    <text>正在登录...</text>
+  </view>
+</view>

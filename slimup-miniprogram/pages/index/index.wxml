@@ -1,0 +1,80 @@
+<!--pages/index/index.wxml-->
+<view class="index-page">
+  <!-- 用户信息头部 -->
+  <view class="user-header">
+    <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="user-info">
+      <view class="nickname">{{userInfo.nickname || '用户'}}</view>
+      <view class="phone">{{userInfo.phone || ''}}</view>
+    </view>
+  </view>
+
+  <!-- 有计划时显示 -->
+  <block wx:if="{{currentPlan}}">
+    <!-- 计划卡片 -->
+    <view class="card plan-card">
+      <view class="card-header">
+        <text class="card-title">当前计划</text>
+        <view class="tag {{currentPlan.mode === 'paid' ? 'tag-success' : 'tag-primary'}}">
+          {{currentPlan.mode === 'paid' ? '付费激励' : '免费模式'}}
+        </view>
+      </view>
+      <view class="stats-row">
+        <view class="stat-item">
+          <view class="stat-value">{{stats.remainDays}}</view>
+          <view class="stat-label">剩余天数</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{stats.checkedDays}}</view>
+          <view class="stat-label">已打卡</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{stats.targetWeight}}</view>
+          <view class="stat-label">目标(kg)</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日打卡状态 -->
+    <view class="card checkin-card {{todayChecked ? 'checked' : 'not-checked'}}">
+      <view class="checkin-icon">{{todayChecked ? '✅' : '📷'}}</view>
+      <view class="checkin-text">
+        <view class="checkin-title">今日打卡</view>
+        <view class="checkin-status">{{todayChecked ? '已完成打卡' : '今日尚未打卡'}}</view>
+      </view>
+      <button class="btn-checkin" bindtap="goCheckin">
+        {{todayChecked ? '查看' : '去打卡'}}
+      </button>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-actions">
+      <view class="action-item" bindtap="goHistory">
+        <view class="action-icon">📅</view>
+        <view class="action-text">打卡记录</view>
+      </view>
+      <view class="action-item" bindtap="goCreatePlan">
+        <view class="action-icon">🎯</view>
+        <view class="action-text">新计划</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 无计划时显示 -->
+  <block wx:else>
+    <view class="no-plan-card">
+      <view class="no-plan-icon">🎯</view>
+      <view class="no-plan-title">开始你的减重计划</view>
+      <view class="no-plan-desc">选择一个追踪模式，开始科学减重之旅</view>
+      <button class="btn-primary" bindtap="goCreatePlan">创建计划</button>
+    </view>
+  </block>
+</view>
+
+<!-- Loading -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-content">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>

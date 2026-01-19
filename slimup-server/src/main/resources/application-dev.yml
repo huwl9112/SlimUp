@@ -1,0 +1,110 @@
+server:
+  port: 8080
+
+spring:
+  # MySQL数据库配置 - 如果连接失败会回退到H2
+  datasource:
+    url: jdbc:mysql://10.41.103.210:3307/slimup?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=10000
+    username: gerritmaster
+    password: Code1qaz@WSX
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      idle-timeout: 300000
+      connection-timeout: 5000
+      initialization-fail-timeout: -1
+  
+  jpa:
+    database: mysql
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  # Redis哨兵配置
+  redis:
+    sentinel:
+      master: gerrit-redis-master
+      nodes:
+        - 10.54.147.128:26379
+        - 10.54.147.49:26379
+        - 10.54.147.61:26379
+        - 10.54.147.97:26379
+        - 10.54.147.40:26379
+    password:
+    timeout: 5000ms
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 2
+        max-wait: 3000ms
+
+# SMS Configuration
+sms:
+  enabled: true
+  script:
+    path: /media/vdb/spec-kit/SlimUp/slimup-server/src/main/resources/send_msg.sh
+  template: 【瘦了么】您的验证码是：%s，5分钟内有效，请勿泄露给他人。
+
+# JWT Configuration  
+jwt:
+  secret: dev-secret-key-for-testing-only-change-in-production
+  expiration: 2592000000
+
+# WeChat Mini Program Configuration
+wechat:
+  appid: wx5276c887f69078d4
+  secret: 5b078661ab8d36fb173bcd97945fa395
+
+# Mock Aliyun services in dev mode
+aliyun:
+  access-key-id: 
+  access-key-secret: 
+  sms:
+    sign-name: 瘦了么
+    template-code: SMS_TEST
+  oss:
+    endpoint: oss-cn-hangzhou.aliyuncs.com
+    bucket: slimup-dev
+  face:
+    endpoint: facebody.cn-shanghai.aliyuncs.com
+  voice:
+    called-show-number: 
+    tts-code: TTS_TEST
+
+alipay:
+  app-id: 
+  private-key: 
+  alipay-public-key: 
+  notify-url: http://localhost:8080/v1/plan/payment/callback
+
+getui:
+  app-id: 
+  app-key: 
+  master-secret: 
+
+app:
+  deposit-amount: 100.00
+  plan-duration-days: 30
+  goal-achievement-rate: 0.80
+  excellent-achievement-rate: 1.20
+  max-reminder-calls: 3
+  reminder-call-interval: 30
+  reminder-start-hour: 8
+  reminder-end-hour: 22
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.slimup: DEBUG
+    org.springframework.data.redis: DEBUG

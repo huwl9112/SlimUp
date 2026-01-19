@@ -1,0 +1,61 @@
+name: slimup_mobile
+description: 瘦了么减重追踪App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI Components
+  cupertino_icons: ^1.0.6
+  flutter_screenutil: ^5.9.0
+  
+  # State Management
+  provider: ^6.1.1
+  
+  # Network
+  dio: ^5.4.0
+  
+  # Storage
+  shared_preferences: ^2.2.2
+  flutter_secure_storage: ^9.0.0
+  
+  # Image & Camera
+  image_picker: ^1.0.7
+  camera: ^0.10.5+9
+  
+  # Face Detection (local)
+  google_mlkit_face_detection: ^0.9.0
+  
+  # Payment (Alipay)
+  tobias: ^3.0.0
+  
+  # Push Notifications
+  getui_flutter_plugin: ^1.0.6
+  
+  # Utilities
+  intl: ^0.18.1
+  cached_network_image: ^3.3.1
+  fluttertoast: ^8.2.4
+  permission_handler: ^11.2.0
+  
+  # Calendar
+  table_calendar: ^3.0.9
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+  mockito: ^5.4.4
+  build_runner: ^2.4.8
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/images/
+    - assets/icons/

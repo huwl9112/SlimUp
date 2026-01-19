@@ -1,0 +1,66 @@
+<!--pages/plan/plan.wxml-->
+<view class="plan-page">
+  <view class="page-title">选择追踪模式</view>
+
+  <!-- 免费模式 -->
+  <view 
+    class="mode-card {{selectedMode === 'free' ? 'selected' : ''}}"
+    data-mode="free"
+    bindtap="selectMode"
+  >
+    <view class="mode-header">
+      <view class="mode-icon">🆓</view>
+      <view class="mode-info">
+        <view class="mode-name">免费模式</view>
+        <view class="mode-price">免费</view>
+      </view>
+      <view class="mode-check">
+        <view class="check-circle {{selectedMode === 'free' ? 'checked' : ''}}">
+          <text wx:if="{{selectedMode === 'free'}}">✓</text>
+        </view>
+      </view>
+    </view>
+    <view class="mode-features">
+      <view class="feature-item">✓ 每日打卡上传照片</view>
+      <view class="feature-item">✓ 记录减重过程</view>
+      <view class="feature-item">✓ 系统不做干预</view>
+    </view>
+  </view>
+
+  <!-- 付费模式 -->
+  <view 
+    class="mode-card {{selectedMode === 'paid' ? 'selected' : ''}}"
+    data-mode="paid"
+    bindtap="selectMode"
+  >
+    <view class="mode-header">
+      <view class="mode-icon">💎</view>
+      <view class="mode-info">
+        <view class="mode-name">付费激励模式</view>
+        <view class="mode-price">¥100 保证金</view>
+      </view>
+      <view class="mode-check">
+        <view class="check-circle {{selectedMode === 'paid' ? 'checked' : ''}}">
+          <text wx:if="{{selectedMode === 'paid'}}">✓</text>
+        </view>
+      </view>
+    </view>
+    <view class="mode-features">
+      <view class="feature-item">✓ 每日上传减重照片（含正脸）</view>
+      <view class="feature-item">✓ 未打卡电话提醒</view>
+      <view class="feature-item">✓ 达标退还保证金</view>
+      <view class="feature-item highlight">✓ 超额完成可获奖励</view>
+    </view>
+    <view class="mode-badge">推荐</view>
+  </view>
+
+  <!-- 创建按钮 -->
+  <button 
+    class="btn-primary btn-create" 
+    bindtap="createPlan"
+    loading="{{submitting}}"
+    disabled="{{submitting || !selectedMode}}"
+  >
+    开始计划
+  </button>
+</view>

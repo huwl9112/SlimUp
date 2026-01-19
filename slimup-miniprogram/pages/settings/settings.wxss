@@ -1,0 +1,94 @@
+/* pages/settings/settings.wxss */
+.settings-page {
+  padding: 30rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 用户卡片 */
+.user-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+}
+
+.user-card .avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+}
+
+.user-card .user-info {
+  flex: 1;
+}
+
+.user-card .nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.user-card .phone {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.user-card .arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+/* 设置组 */
+.settings-group {
+  background: #fff;
+  border-radius: 24rpx;
+  margin-bottom: 30rpx;
+  overflow: hidden;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+}
+
+.item-icon {
+  font-size: 40rpx;
+  margin-right: 20rpx;
+}
+
+.item-label {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+}
+
+.item-arrow {
+  font-size: 28rpx;
+  color: #ccc;
+}
+
+/* 退出登录按钮 */
+.btn-logout {
+  background: #fff;
+  color: #e74c3c;
+  border: none;
+  border-radius: 24rpx;
+  padding: 28rpx;
+  font-size: 32rpx;
+  margin-top: 60rpx;
+}
+
+.btn-logout::after {
+  border: none;
+}

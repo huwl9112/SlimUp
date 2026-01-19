@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>瘦了么 - SlimUp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .logo h1 {
+            font-size: 28px;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        .logo p {
+            color: #888;
+            font-size: 13px;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        .input-group input {
+            flex: 1;
+        }
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            white-space: nowrap;
+        }
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #667eea;
+            color: #667eea;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Profile Setup */
+        .section-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .avatar-upload {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .avatar-preview {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #f0f0f0;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #ccc;
+            overflow: hidden;
+        }
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Home Page */
+        .user-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .user-header .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            overflow: hidden;
+        }
+        .user-header .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .user-header .info h3 {
+            margin-bottom: 3px;
+        }
+        .user-header .info p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        /* Plan Card */
+        .plan-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+        .plan-card h4 {
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .plan-card .badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .plan-card .badge.free {
+            background: #6c757d;
+        }
+        .plan-card .badge.paid {
+            background: #28a745;
+        }
+        .plan-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 12px;
+        }
+        .plan-stats .stat {
+            text-align: center;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+        }
+        .plan-stats .stat .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .plan-stats .stat .label {
+            font-size: 11px;
+            color: #888;
+            margin-top: 3px;
+        }
+        
+        /* Check-in Cards */
+        .checkin-section {
+            margin-bottom: 20px;
+        }
+        .checkin-section h4 {
+            color: #333;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .checkin-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .checkin-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .checkin-card:hover {
+            transform: scale(1.03);
+        }
+        .checkin-card .photo {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+        .checkin-card .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .checkin-card .meta {
+            padding: 8px;
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+        }
+        .checkin-empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+        .checkin-empty .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        /* Today Check-in */
+        .today-checkin {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .today-checkin.not-checked {
+            background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+        }
+        .today-checkin h4 {
+            margin-bottom: 10px;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .action-row {
+            display: flex;
+            gap: 10px;
+        }
+        .action-row .btn {
+            flex: 1;
+        }
+        
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal h3 {
+            margin-bottom: 16px;
+            color: #333;
+        }
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #888;
+        }
+        
+        /* Face Upload */
+        .face-upload-section {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+        .face-photo-container {
+            text-align: center;
+        }
+        .face-preview {
+            width: 160px;
+            height: 200px;
+            margin: 0 auto 12px;
+            border-radius: 12px;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px dashed #ccc;
+            cursor: pointer;
+        }
+        .face-preview:hover {
+            border-color: #667eea;
+        }
+        .face-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .face-placeholder {
+            text-align: center;
+            color: #888;
+        }
+        .face-placeholder p {
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .face-actions {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+        .face-status {
+            margin-top: 10px;
+            font-size: 13px;
+            text-align: center;
+        }
+        .face-status.success {
+            color: #28a745;
+        }
+        .face-status.error {
+            color: #dc3545;
+        }
+        .face-status.pending {
+            color: #ffc107;
+        }
+        
+        /* Debug Panel */
+        .debug-panel {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        .debug-panel summary {
+            cursor: pointer;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .debug-panel pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            max-height: 150px;
+            overflow-y: auto;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>🏃 瘦了么</h1>
+            <p>科学减重，遇见更好的自己</p>
+        </div>
+
+        <div id="message" class="message hidden"></div>
+
+        <!-- Login Page -->
+        <div id="loginPage">
+            <div class="form-group">
+                <label>手机号</label>
+                <input type="tel" id="phone" placeholder="请输入手机号" maxlength="11">
+            </div>
+            <div class="form-group">
+                <label>验证码</label>
+                <div class="input-group">
+                    <input type="text" id="code" placeholder="请输入验证码" maxlength="6">
+                    <button class="btn btn-secondary" id="sendCodeBtn" onclick="sendCode()">获取验证码</button>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="login()">登录 / 注册</button>
+        </div>
+
+        <!-- Profile Setup Page -->
+        <div id="profilePage" class="hidden">
+            <h3 class="section-title">完善个人资料</h3>
+            
+            <div class="avatar-upload">
+                <div class="avatar-preview" id="avatarPreview">👤</div>
+                <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="previewAvatar(this)">
+                <button class="btn btn-secondary" onclick="document.getElementById('avatarInput').click()">上传头像</button>
+            </div>
+            
+            <div class="form-group">
+                <label>昵称</label>
+                <input type="text" id="nickname" placeholder="请输入昵称" maxlength="20">
+            </div>
+            <div class="form-group">
+                <label>当前体重 (kg)</label>
+                <input type="number" id="currentWeight" placeholder="例如: 70.5" step="0.1" min="30" max="300">
+            </div>
+            <div class="form-group">
+                <label>目标月减重 (kg)</label>
+                <input type="number" id="targetLoss" placeholder="例如: 3" step="0.1" min="0.5" max="10">
+            </div>
+            
+            <!-- Face Photo Section -->
+            <div class="face-upload-section">
+                <label style="display:block; margin-bottom:10px; font-weight:500; color:#333;">
+                    近期人脸照片 <span style="color:#e74c3c;">*</span>
+                </label>
+                <p style="font-size:12px; color:#888; margin-bottom:12px;">
+                    用于付费模式的人脸验证，请确保照片清晰、正脸、光线充足
+                </p>
+                <div class="face-photo-container">
+                    <div class="face-preview" id="facePreview" onclick="document.getElementById('faceInput').click()">
+                        <div class="face-placeholder">
+                            <span style="font-size:40px;">🤳</span>
+                            <p>点击上传人脸照片</p>
+                        </div>
+                    </div>
+                    <input type="file" id="faceInput" accept="image/*" capture="user" style="display:none" onchange="previewFace(this)">
+                    <div class="face-actions">
+                        <button class="btn btn-secondary" onclick="document.getElementById('faceInput').click()">
+                            📷 选择照片
+                        </button>
+                        <button class="btn btn-outline" onclick="openCamera()" style="margin-left:8px;">
+                            📸 拍照
+                        </button>
+                    </div>
+                </div>
+                <div id="faceStatus" class="face-status"></div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveProfile()" style="margin-top:20px;">保存并继续</button>
+        </div>
+
+        <!-- Mode Selection Page -->
+        <div id="modePage" class="hidden">
+            <h3 class="section-title">选择追踪模式</h3>
+            
+            <div class="plan-card" onclick="selectMode('free')" style="cursor:pointer; border: 2px solid transparent;" id="freeCard">
+                <h4>免费模式 <span class="badge free">免费</span></h4>
+                <p style="color:#666; font-size:14px;">每天打卡上传照片，记录减重过程。系统不做干预，自由度高。</p>
+            </div>
+            
+            <div class="plan-card" onclick="selectMode('paid')" style="cursor:pointer; border: 2px solid transparent;" id="paidCard">
+                <h4>付费激励模式 <span class="badge paid">¥100</span></h4>
+                <p style="color:#666; font-size:14px;">缴纳100元保证金，每天上传减重相关照片（含正脸）。未打卡会电话提醒。达标退还保证金，超额可获奖励！</p>
+            </div>
+            
+            <button class="btn btn-primary" onclick="createPlan()" id="createPlanBtn" disabled>开始计划</button>
+        </div>
+
+        <!-- Home Page -->
+        <div id="homePage" class="hidden">
+            <div class="user-header">
+                <div class="avatar" id="homeAvatar">👤</div>
+                <div class="info">
+                    <h3 id="homeNickname">用户</h3>
+                    <p id="homePhone">138****0000</p>
+                </div>
+            </div>
+
+            <!-- Current Plan -->
+            <div class="plan-card" id="planCard">
+                <h4>当前计划 <span class="badge" id="planBadge">加载中</span></h4>
+                <div class="plan-stats">
+                    <div class="stat">
+                        <div class="value" id="statDays">-</div>
+                        <div class="label">剩余天数</div>
+                    </div>
+                    <div class="stat">
+                        <div class="value" id="statCheckins">-</div>
+                        <div class="label">已打卡</div>
+                    </div>
+                    <div class="stat">
+                        <div class="value" id="statWeight">-</div>
+                        <div class="label">目标(kg)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Today Check-in Status -->
+            <div class="today-checkin not-checked" id="todayCheckin">
+                <h4>📷 今日打卡</h4>
+                <p id="todayStatus">今日尚未打卡</p>
+                <button class="btn" style="background:white; color:#333; margin-top:10px;" onclick="showCheckinModal()">立即打卡</button>
+            </div>
+
+            <!-- Check-in Records -->
+            <div class="checkin-section">
+                <h4>打卡记录 <span style="font-size:13px; color:#888;" id="checkinCount">0条</span></h4>
+                <div id="checkinGrid" class="checkin-grid">
+                    <!-- Will be filled dynamically -->
+                </div>
+                <div id="checkinEmpty" class="checkin-empty hidden">
+                    <div class="icon">📸</div>
+                    <p>暂无打卡记录</p>
+                    <p style="font-size:12px;">开始你的第一次打卡吧！</p>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <div class="action-row">
+                    <button class="btn btn-outline" onclick="loadCheckIns()">刷新记录</button>
+                    <button class="btn btn-secondary" onclick="logout()">退出登录</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- No Plan Page -->
+        <div id="noPlanPage" class="hidden">
+            <div class="user-header">
+                <div class="avatar" id="noPlanAvatar">👤</div>
+                <div class="info">
+                    <h3 id="noPlanNickname">用户</h3>
+                    <p id="noPlanPhone">138****0000</p>
+                </div>
+            </div>
+            
+            <div style="text-align:center; padding:40px 20px;">
+                <div style="font-size:64px; margin-bottom:20px;">🎯</div>
+                <h3 style="color:#333; margin-bottom:10px;">开始你的减重计划</h3>
+                <p style="color:#888; margin-bottom:20px;">选择一个追踪模式，开始科学减重之旅</p>
+                <button class="btn btn-primary" onclick="showModePage()">创建计划</button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-secondary" onclick="logout()">退出登录</button>
+            </div>
+        </div>
+
+        <!-- Debug Panel -->
+        <details class="debug-panel">
+            <summary>调试信息</summary>
+            <pre id="debugLog">等待操作...</pre>
+        </details>
+    </div>
+
+    <!-- Check-in Modal -->
+    <div id="checkinModal" class="modal-overlay hidden" onclick="closeCheckinModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeCheckinModal()">&times;</button>
+            <h3>📷 今日打卡</h3>
+            
+            <div class="form-group">
+                <label>选择照片</label>
+                <input type="file" id="checkinPhoto" accept="image/*" onchange="previewCheckinPhoto(this)">
+            </div>
+            
+            <div id="checkinPhotoPreview" style="margin-bottom:15px; text-align:center; display:none;">
+                <img id="checkinPreviewImg" style="max-width:100%; max-height:200px; border-radius:10px;">
+            </div>
+            
+            <div class="form-group">
+                <label>备注（可选）</label>
+                <input type="text" id="checkinNote" placeholder="今天做了什么运动？吃了什么？">
+            </div>
+            
+            <button class="btn btn-primary" onclick="submitCheckin()">提交打卡</button>
+        </div>
+    </div>
+
+    <!-- Photo View Modal -->
+    <div id="photoModal" class="modal-overlay hidden" onclick="closePhotoModal()">
+        <div style="max-width:90%; max-height:90%;">
+            <img id="photoModalImg" style="max-width:100%; max-height:80vh; border-radius:10px;">
+            <p id="photoModalMeta" style="text-align:center; color:white; margin-top:10px;"></p>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const SERVER_IP = window.location.hostname === 'localhost' ? 'localhost' : '10.56.121.119';
+        const API_BASE = `http://${SERVER_IP}:8080/v1`;
+        
+        let token = localStorage.getItem('slimup_token');
+        let currentUser = JSON.parse(localStorage.getItem('slimup_user') || 'null');
+        let currentPlan = null;
+        let selectedMode = null;
+
+        // Initialize
+        init();
+
+        async function init() {
+            if (token && currentUser) {
+                await checkUserStatus();
+            } else {
+                showPage('login');
+            }
+        }
+
+        async function checkUserStatus() {
+            try {
+                // Get user profile
+                const profileRes = await apiGet('/user/profile');
+                if (!profileRes.success) {
+                    throw new Error(profileRes.message);
+                }
+                
+                currentUser = profileRes.data;
+                localStorage.setItem('slimup_user', JSON.stringify(currentUser));
+                
+                // Check if profile is completed
+                if (!currentUser.nickname || currentUser.initialWeight <= 0) {
+                    showPage('profile');
+                    return;
+                }
+                
+                // Check for active plan
+                const planRes = await apiGet('/plan/current');
+                if (planRes.success && planRes.data) {
+                    currentPlan = planRes.data;
+                    showPage('home');
+                    await loadHomeData();
+                } else {
+                    showPage('noPlan');
+                    updateNoPlanPage();
+                }
+            } catch (error) {
+                log('检查用户状态失败', error.message);
+                if (error.message.includes('401') || error.message.includes('Unauthorized')) {
+                    logout();
+                } else {
+                    showMessage('加载失败: ' + error.message, 'error');
+                    showPage('noPlan');
+                }
+            }
+        }
+
+        function showPage(page) {
+            ['loginPage', 'profilePage', 'modePage', 'homePage', 'noPlanPage'].forEach(p => {
+                document.getElementById(p).classList.add('hidden');
+            });
+            document.getElementById(page + 'Page').classList.remove('hidden');
+        }
+
+        // ===== Login Functions =====
+        async function sendCode() {
+            const phone = document.getElementById('phone').value.trim();
+            if (!/^1\d{10}$/.test(phone)) {
+                showMessage('请输入正确的手机号', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('sendCodeBtn');
+            btn.disabled = true;
+
+            try {
+                log('发送验证码...', { phone });
+                const data = await apiPost('/auth/sms/send', { phone });
+                log('响应:', data);
+
+                if (data.success) {
+                    showMessage('验证码已发送（开发模式：输入任意6位数字即可）', 'success');
+                    startCountdown();
+                } else {
+                    showMessage(data.message || '发送失败', 'error');
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                log('请求失败:', error.message);
+                showMessage('网络错误: ' + error.message, 'error');
+                btn.disabled = false;
+            }
+        }
+
+        function startCountdown() {
+            let countdown = 60;
+            const btn = document.getElementById('sendCodeBtn');
+            const interval = setInterval(() => {
+                countdown--;
+                if (countdown <= 0) {
+                    clearInterval(interval);
+                    btn.textContent = '获取验证码';
+                    btn.disabled = false;
+                } else {
+                    btn.textContent = `${countdown}秒`;
+                }
+            }, 1000);
+        }
+
+        async function login() {
+            const phone = document.getElementById('phone').value.trim();
+            const code = document.getElementById('code').value.trim();
+
+            if (!/^1\d{10}$/.test(phone)) {
+                showMessage('请输入正确的手机号', 'error');
+                return;
+            }
+            if (!/^\d{6}$/.test(code)) {
+                showMessage('请输入6位验证码', 'error');
+                return;
+            }
+
+            try {
+                log('登录请求...', { phone, code });
+                const data = await apiPost('/auth/login', { phone, code });
+                log('登录响应:', data);
+
+                if (data.success) {
+                    token = data.data.token;
+                    currentUser = data.data.user;
+                    localStorage.setItem('slimup_token', token);
+                    localStorage.setItem('slimup_user', JSON.stringify(currentUser));
+                    
+                    showMessage('登录成功！', 'success');
+                    
+                    // Check if profile is completed
+                    if (!currentUser.profileCompleted) {
+                        showPage('profile');
+                    } else {
+                        await checkUserStatus();
+                    }
+                } else {
+                    showMessage(data.message || '登录失败', 'error');
+                }
+            } catch (error) {
+                log('请求失败:', error.message);
+                showMessage('网络错误: ' + error.message, 'error');
+            }
+        }
+
+        // ===== Profile Functions =====
+        let facePhotoFile = null;
+        
+        function previewAvatar(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatarPreview').innerHTML = 
+                        `<img src="${e.target.result}">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        function previewFace(input) {
+            if (input.files && input.files[0]) {
+                facePhotoFile = input.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('facePreview').innerHTML = 
+                        `<img src="${e.target.result}">`;
+                    document.getElementById('faceStatus').innerHTML = 
+                        '<span class="success">✓ 照片已选择，保存时将进行人脸检测</span>';
+                    document.getElementById('faceStatus').className = 'face-status';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        
+        function openCamera() {
+            // 尝试使用摄像头
+            const input = document.getElementById('faceInput');
+            input.setAttribute('capture', 'user');
+            input.click();
+        }
+
+        async function saveProfile() {
+            const nickname = document.getElementById('nickname').value.trim();
+            const currentWeight = parseFloat(document.getElementById('currentWeight').value);
+            const targetLoss = parseFloat(document.getElementById('targetLoss').value);
+
+            if (!nickname) {
+                showMessage('请输入昵称', 'error');
+                return;
+            }
+            if (!currentWeight || currentWeight < 30) {
+                showMessage('请输入有效的体重', 'error');
+                return;
+            }
+            if (!targetLoss || targetLoss < 0.5) {
+                showMessage('请输入有效的目标减重', 'error');
+                return;
+            }
+            if (!facePhotoFile) {
+                showMessage('请上传人脸照片', 'error');
+                return;
+            }
+
+            try {
+                log('保存资料...', { nickname, currentWeight, targetLoss });
+                
+                // 1. 保存基本资料
+                const data = await apiPut('/user/profile', {
+                    nickname,
+                    initialWeight: currentWeight,
+                    targetLoss: targetLoss
+                });
+
+                if (!data.success) {
+                    showMessage(data.message || '保存失败', 'error');
+                    return;
+                }
+
+                // 2. 上传人脸照片并注册
+                document.getElementById('faceStatus').innerHTML = 
+                    '<span class="pending">⏳ 正在上传并检测人脸...</span>';
+                
+                log('上传人脸照片...');
+                const formData = new FormData();
+                formData.append('face_image', facePhotoFile);
+
+                const faceRes = await fetch(`${API_BASE}/user/face/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const faceData = await faceRes.json();
+                log('人脸注册响应:', faceData);
+
+                if (faceData.success) {
+                    document.getElementById('faceStatus').innerHTML = 
+                        '<span class="success">✓ 人脸注册成功</span>';
+                    
+                    currentUser = data.data;
+                    currentUser.faceRegistered = true;
+                    localStorage.setItem('slimup_user', JSON.stringify(currentUser));
+                    
+                    showMessage('资料保存成功！', 'success');
+                    setTimeout(() => showPage('mode'), 500);
+                } else {
+                    document.getElementById('faceStatus').innerHTML = 
+                        `<span class="error">✗ ${faceData.message || '人脸注册失败，请重新拍照'}</span>`;
+                    showMessage(faceData.message || '人脸注册失败', 'error');
+                }
+            } catch (error) {
+                log('保存失败:', error.message);
+                showMessage('保存失败: ' + error.message, 'error');
+                document.getElementById('faceStatus').innerHTML = 
+                    `<span class="error">✗ 上传失败: ${error.message}</span>`;
+            }
+        }
+
+        // ===== Mode Selection =====
+        function selectMode(mode) {
+            selectedMode = mode;
+            document.getElementById('freeCard').style.borderColor = mode === 'free' ? '#667eea' : 'transparent';
+            document.getElementById('paidCard').style.borderColor = mode === 'paid' ? '#28a745' : 'transparent';
+            document.getElementById('createPlanBtn').disabled = false;
+        }
+
+        async function createPlan() {
+            if (!selectedMode) {
+                showMessage('请选择追踪模式', 'error');
+                return;
+            }
+
+            try {
+                log('创建计划...', { mode: selectedMode });
+                
+                const data = await apiPost('/plan/create', {
+                    mode: selectedMode,
+                    reminderTime: '21:00'
+                });
+
+                if (data.success) {
+                    currentPlan = data.data;
+                    showMessage('计划创建成功！', 'success');
+                    
+                    if (selectedMode === 'paid') {
+                        showMessage('付费模式：开发环境跳过支付，计划已激活', 'info');
+                    }
+                    
+                    showPage('home');
+                    await loadHomeData();
+                } else {
+                    showMessage(data.message || '创建失败', 'error');
+                }
+            } catch (error) {
+                log('创建失败:', error.message);
+                showMessage('创建失败: ' + error.message, 'error');
+            }
+        }
+
+        function showModePage() {
+            showPage('mode');
+        }
+
+        // ===== Home Page =====
+        async function loadHomeData() {
+            updateUserHeader();
+            await loadPlanInfo();
+            await loadTodayCheckin();
+            await loadCheckIns();
+        }
+
+        function updateUserHeader() {
+            const avatar = currentUser.avatarUrl 
+                ? `<img src="${currentUser.avatarUrl}">` 
+                : '👤';
+            
+            document.getElementById('homeAvatar').innerHTML = avatar;
+            document.getElementById('homeNickname').textContent = currentUser.nickname || '用户';
+            document.getElementById('homePhone').textContent = currentUser.phone || '';
+        }
+
+        function updateNoPlanPage() {
+            const avatar = currentUser.avatarUrl 
+                ? `<img src="${currentUser.avatarUrl}">` 
+                : '👤';
+            
+            document.getElementById('noPlanAvatar').innerHTML = avatar;
+            document.getElementById('noPlanNickname').textContent = currentUser.nickname || '用户';
+            document.getElementById('noPlanPhone').textContent = currentUser.phone || '';
+        }
+
+        async function loadPlanInfo() {
+            if (!currentPlan) return;
+            
+            const badge = document.getElementById('planBadge');
+            badge.textContent = currentPlan.mode === 'paid' ? '付费激励' : '免费模式';
+            badge.className = 'badge ' + currentPlan.mode;
+            
+            // Calculate remaining days
+            const endDate = new Date(currentPlan.endDate);
+            const today = new Date();
+            const remainDays = Math.max(0, Math.ceil((endDate - today) / (1000 * 60 * 60 * 24)));
+            
+            document.getElementById('statDays').textContent = remainDays;
+            document.getElementById('statWeight').textContent = currentPlan.targetWeight;
+        }
+
+        async function loadTodayCheckin() {
+            try {
+                const data = await apiGet('/checkin/today');
+                const container = document.getElementById('todayCheckin');
+                const status = document.getElementById('todayStatus');
+                
+                if (data.success && data.data.checked) {
+                    container.classList.remove('not-checked');
+                    status.textContent = '今日已打卡 ✓';
+                    container.querySelector('button').textContent = '查看记录';
+                } else {
+                    container.classList.add('not-checked');
+                    status.textContent = '今日尚未打卡';
+                    container.querySelector('button').textContent = '立即打卡';
+                }
+            } catch (error) {
+                log('加载今日打卡失败', error.message);
+            }
+        }
+
+        async function loadCheckIns() {
+            try {
+                const data = await apiGet('/checkin/list');
+                const grid = document.getElementById('checkinGrid');
+                const empty = document.getElementById('checkinEmpty');
+                const count = document.getElementById('checkinCount');
+                
+                if (data.success && data.data.records && data.data.records.length > 0) {
+                    const records = data.data.records;
+                    count.textContent = `${records.length}条`;
+                    document.getElementById('statCheckins').textContent = records.length;
+                    
+                    grid.innerHTML = records.slice(0, 9).map(record => `
+                        <div class="checkin-card" onclick="viewPhoto('${record.photoUrl}', '${record.checkDate}', '${record.note || ''}')">
+                            <div class="photo">
+                                ${record.photoUrl.includes('mock') 
+                                    ? '📸' 
+                                    : `<img src="${record.photoUrl}" onerror="this.parentElement.innerHTML='📸'">`}
+                            </div>
+                            <div class="meta">${formatDate(record.checkDate)}</div>
+                        </div>
+                    `).join('');
+                    
+                    grid.classList.remove('hidden');
+                    empty.classList.add('hidden');
+                } else {
+                    grid.classList.add('hidden');
+                    empty.classList.remove('hidden');
+                    count.textContent = '0条';
+                    document.getElementById('statCheckins').textContent = '0';
+                }
+            } catch (error) {
+                log('加载打卡记录失败', error.message);
+            }
+        }
+
+        // ===== Check-in Functions =====
+        function showCheckinModal() {
+            document.getElementById('checkinModal').classList.remove('hidden');
+        }
+
+        function closeCheckinModal(event) {
+            if (!event || event.target.classList.contains('modal-overlay')) {
+                document.getElementById('checkinModal').classList.add('hidden');
+                document.getElementById('checkinPhoto').value = '';
+                document.getElementById('checkinNote').value = '';
+                document.getElementById('checkinPhotoPreview').style.display = 'none';
+            }
+        }
+
+        function previewCheckinPhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('checkinPreviewImg').src = e.target.result;
+                    document.getElementById('checkinPhotoPreview').style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        async function submitCheckin() {
+            const photoInput = document.getElementById('checkinPhoto');
+            const note = document.getElementById('checkinNote').value.trim();
+
+            if (!photoInput.files || !photoInput.files[0]) {
+                showMessage('请选择照片', 'error');
+                return;
+            }
+
+            try {
+                log('提交打卡...');
+                
+                const formData = new FormData();
+                formData.append('photo', photoInput.files[0]);
+                if (note) {
+                    formData.append('note', note);
+                }
+
+                const response = await fetch(`${API_BASE}/checkin/upload`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+                log('打卡响应:', data);
+
+                if (data.success) {
+                    showMessage('打卡成功！', 'success');
+                    closeCheckinModal();
+                    await loadTodayCheckin();
+                    await loadCheckIns();
+                } else {
+                    showMessage(data.message || '打卡失败', 'error');
+                }
+            } catch (error) {
+                log('打卡失败:', error.message);
+                showMessage('打卡失败: ' + error.message, 'error');
+            }
+        }
+
+        function viewPhoto(url, date, note) {
+            document.getElementById('photoModalImg').src = url.includes('mock') 
+                ? 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect fill="%23667eea" width="200" height="200"/><text x="100" y="100" text-anchor="middle" fill="white" font-size="60">📸</text></svg>'
+                : url;
+            document.getElementById('photoModalMeta').textContent = `${formatDate(date)}${note ? ' - ' + note : ''}`;
+            document.getElementById('photoModal').classList.remove('hidden');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+        }
+
+        // ===== Utility Functions =====
+        function logout() {
+            localStorage.removeItem('slimup_token');
+            localStorage.removeItem('slimup_user');
+            token = null;
+            currentUser = null;
+            currentPlan = null;
+            showMessage('已退出登录', 'info');
+            showPage('login');
+            log('已退出登录');
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return `${date.getMonth() + 1}/${date.getDate()}`;
+        }
+
+        function showMessage(text, type = 'info') {
+            const msgEl = document.getElementById('message');
+            msgEl.textContent = text;
+            msgEl.className = `message ${type}`;
+            msgEl.classList.remove('hidden');
+            setTimeout(() => msgEl.classList.add('hidden'), 4000);
+        }
+
+        function log(msg, data = null) {
+            const logEl = document.getElementById('debugLog');
+            const time = new Date().toLocaleTimeString();
+            let content = `[${time}] ${msg}`;
+            if (data) {
+                content += '\n' + (typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+            }
+            logEl.textContent = content;
+            console.log(msg, data);
+        }
+
+        // ===== API Helpers =====
+        async function apiGet(path) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                }
+            });
+            return response.json();
+        }
+
+        async function apiPost(path, data) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            return response.json();
+        }
+
+        async function apiPut(path, data) {
+            const response = await fetch(`${API_BASE}${path}`, {
+                method: 'PUT',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            return response.json();
+        }
+    </script>
+</body>
+</html>

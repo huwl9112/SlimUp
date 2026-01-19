@@ -1,0 +1,94 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:postgresql://localhost:5432/slimup
+    username: slimup
+    password: ${DB_PASSWORD:slimup123}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 3000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:your-256-bit-secret-key-here-change-in-production}
+  expiration: 2592000000  # 30 days in milliseconds
+
+# Aliyun Configuration
+aliyun:
+  access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+  access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+  sms:
+    sign-name: 瘦了么
+    template-code: ${ALIYUN_SMS_TEMPLATE:SMS_XXXXXX}
+  oss:
+    endpoint: ${ALIYUN_OSS_ENDPOINT:oss-cn-hangzhou.aliyuncs.com}
+    bucket: ${ALIYUN_OSS_BUCKET:slimup-images}
+  face:
+    endpoint: ${ALIYUN_FACE_ENDPOINT:facebody.cn-shanghai.aliyuncs.com}
+  voice:
+    called-show-number: ${ALIYUN_VOICE_NUMBER:}
+    tts-code: ${ALIYUN_VOICE_TTS:TTS_XXXXXX}
+
+# Alipay Configuration
+alipay:
+  app-id: ${ALIPAY_APP_ID:}
+  private-key: ${ALIPAY_PRIVATE_KEY:}
+  alipay-public-key: ${ALIPAY_PUBLIC_KEY:}
+  notify-url: ${ALIPAY_NOTIFY_URL:https://api.slimup.com/v1/plan/payment/callback}
+
+# Getui Push Configuration
+getui:
+  app-id: ${GETUI_APP_ID:}
+  app-key: ${GETUI_APP_KEY:}
+  master-secret: ${GETUI_MASTER_SECRET:}
+
+# App Configuration
+app:
+  deposit-amount: 100.00
+  plan-duration-days: 30
+  goal-achievement-rate: 0.80
+  excellent-achievement-rate: 1.20
+  max-reminder-calls: 3
+  reminder-call-interval: 30
+  reminder-start-hour: 8
+  reminder-end-hour: 22
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    com.slimup: DEBUG
+    org.springframework.security: INFO

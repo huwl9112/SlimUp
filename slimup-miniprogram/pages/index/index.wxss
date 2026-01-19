@@ -1,0 +1,216 @@
+/* pages/index/index.wxss */
+.index-page {
+  padding: 30rpx;
+  min-height: 100vh;
+  background: #f5f5f5;
+}
+
+/* 用户头部 */
+.user-header {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40rpx 30rpx;
+  border-radius: 24rpx;
+  margin-bottom: 30rpx;
+  color: #fff;
+}
+
+.user-header .avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 24rpx;
+  border: 4rpx solid rgba(255,255,255,0.3);
+}
+
+.user-header .nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.user-header .phone {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+/* 计划卡片 */
+.plan-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.card-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.stats-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  text-align: center;
+  flex: 1;
+  padding: 20rpx 0;
+  background: #f8f9fa;
+  border-radius: 16rpx;
+  margin: 0 10rpx;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 打卡状态卡片 */
+.checkin-card {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+}
+
+.checkin-card.checked {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+  color: #fff;
+}
+
+.checkin-card.not-checked {
+  background: linear-gradient(135deg, #ffc107 0%, #fd7e14 100%);
+  color: #fff;
+}
+
+.checkin-icon {
+  font-size: 60rpx;
+  margin-right: 24rpx;
+}
+
+.checkin-text {
+  flex: 1;
+}
+
+.checkin-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.checkin-status {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.btn-checkin {
+  background: rgba(255,255,255,0.9);
+  color: #333;
+  border: none;
+  border-radius: 30rpx;
+  padding: 16rpx 36rpx;
+  font-size: 28rpx;
+}
+
+.btn-checkin::after {
+  border: none;
+}
+
+/* 快捷入口 */
+.quick-actions {
+  display: flex;
+  margin-top: 30rpx;
+}
+
+.action-item {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  text-align: center;
+  margin-right: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+}
+
+.action-item:last-child {
+  margin-right: 0;
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 无计划卡片 */
+.no-plan-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 80rpx 40rpx;
+  text-align: center;
+  margin-top: 60rpx;
+}
+
+.no-plan-icon {
+  font-size: 120rpx;
+  margin-bottom: 30rpx;
+}
+
+.no-plan-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.no-plan-desc {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 40rpx;
+}
+
+/* Loading */
+.loading-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #667eea;
+  border-radius: 50%;
+  margin: 0 auto 20rpx;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

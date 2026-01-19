@@ -1,0 +1,93 @@
+<!--pages/profile/profile.wxml-->
+<view class="profile-page">
+  <view class="page-title">{{mode === 'setup' ? '完善个人资料' : '个人资料'}}</view>
+
+  <!-- 头像 -->
+  <view class="avatar-section" bindtap="chooseAvatar">
+    <image class="avatar-large" src="{{form.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+    <view class="avatar-tip" wx:if="{{mode !== 'view'}}">点击更换头像</view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-section">
+    <view class="input-group">
+      <view class="input-label">昵称</view>
+      <input 
+        class="input" 
+        value="{{form.nickname}}" 
+        placeholder="请输入昵称" 
+        maxlength="20"
+        disabled="{{mode === 'view'}}"
+        data-field="nickname"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="input-group">
+      <view class="input-label">当前体重 (kg)</view>
+      <input 
+        class="input" 
+        type="digit"
+        value="{{form.currentWeight}}" 
+        placeholder="例如: 70.5" 
+        disabled="{{mode === 'view'}}"
+        data-field="currentWeight"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <view class="input-group">
+      <view class="input-label">月度目标减重 (kg)</view>
+      <input 
+        class="input" 
+        type="digit"
+        value="{{form.targetLoss}}" 
+        placeholder="例如: 3" 
+        disabled="{{mode === 'view'}}"
+        data-field="targetLoss"
+        bindinput="onInputChange"
+      />
+    </view>
+
+    <!-- 人脸照片（仅在完善资料时显示） -->
+    <view class="face-section" wx:if="{{mode === 'setup' || mode === 'edit'}}">
+      <view class="input-label">
+        近期人脸照片 
+        <text class="required" wx:if="{{mode === 'setup'}}">*</text>
+      </view>
+      <view class="face-tip">用于付费模式的人脸验证，请确保照片清晰、正脸</view>
+      
+      <view class="face-upload" bindtap="chooseFacePhoto">
+        <block wx:if="{{facePhotoPath}}">
+          <image class="face-preview" src="{{facePhotoPath}}" mode="aspectFill"></image>
+        </block>
+        <block wx:else>
+          <view class="face-placeholder">
+            <text class="face-icon">🤳</text>
+            <text class="face-text">点击上传人脸照片</text>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按钮 -->
+  <view class="button-section">
+    <block wx:if="{{mode === 'view'}}">
+      <button class="btn-primary" bindtap="enableEdit">编辑资料</button>
+    </block>
+    <block wx:else>
+      <button class="btn-primary" bindtap="saveProfile" loading="{{submitting}}" disabled="{{submitting}}">
+        {{mode === 'setup' ? '保存并继续' : '保存'}}
+      </button>
+    </block>
+  </view>
+</view>
+
+<!-- Loading -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-content">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>

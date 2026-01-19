@@ -1,0 +1,87 @@
+<!--pages/checkin/checkin.wxml-->
+<view class="checkin-page">
+  <!-- 已打卡状态 -->
+  <block wx:if="{{todayChecked && todayRecord}}">
+    <view class="checked-card">
+      <view class="checked-icon">✅</view>
+      <view class="checked-title">今日已打卡</view>
+      <view class="checked-time">{{todayRecord.checkTime}}</view>
+    </view>
+
+    <view class="card">
+      <view class="photo-preview" bindtap="previewPhoto">
+        <image class="photo-image" src="{{todayRecord.photoUrl}}" mode="aspectFill"></image>
+      </view>
+      <view class="record-note" wx:if="{{todayRecord.note}}">
+        <text class="note-label">备注：</text>
+        <text>{{todayRecord.note}}</text>
+      </view>
+    </view>
+
+    <button class="btn-secondary" bindtap="goHistory">查看所有记录</button>
+  </block>
+
+  <!-- 未打卡状态 -->
+  <block wx:else>
+    <view class="upload-section">
+      <view class="section-title">📷 今日打卡</view>
+      <view class="section-desc">上传减重相关照片（运动、餐食等）</view>
+
+      <!-- 照片预览/上传区域 -->
+      <view class="photo-upload">
+        <block wx:if="{{photoPath}}">
+          <image class="photo-preview-img" src="{{photoPath}}" mode="aspectFill" bindtap="previewPhoto"></image>
+          <view class="photo-change" bindtap="choosePhoto">更换照片</view>
+        </block>
+        <block wx:else>
+          <view class="upload-placeholder" bindtap="choosePhoto">
+            <text class="upload-icon">📸</text>
+            <text class="upload-text">点击选择照片</text>
+          </view>
+        </block>
+      </view>
+
+      <!-- 快捷操作 -->
+      <view class="quick-buttons">
+        <button class="quick-btn" bindtap="choosePhoto">
+          <text class="quick-icon">🖼️</text>
+          <text>相册</text>
+        </button>
+        <button class="quick-btn" bindtap="takePhoto">
+          <text class="quick-icon">📷</text>
+          <text>拍照</text>
+        </button>
+      </view>
+
+      <!-- 备注输入 -->
+      <view class="note-section">
+        <view class="note-label">备注（可选）</view>
+        <textarea 
+          class="note-input" 
+          placeholder="今天做了什么运动？吃了什么？" 
+          maxlength="200"
+          value="{{note}}"
+          bindinput="onNoteInput"
+        ></textarea>
+      </view>
+
+      <!-- 提交按钮 -->
+      <button 
+        class="btn-primary btn-submit" 
+        bindtap="submitCheckin"
+        loading="{{submitting}}"
+        disabled="{{submitting || !photoPath}}"
+      >
+        {{submitting ? '提交中...' : '提交打卡'}}
+      </button>
+    </view>
+  </block>
+</view>
+
+<!-- Loading -->
+<view class="loading-mask" wx:if="{{loading}}">
+  <view class="loading-content">
+    <view class="loading-spinner"></view>
+    <text>加载中...</text>
+  </view>
+</view>

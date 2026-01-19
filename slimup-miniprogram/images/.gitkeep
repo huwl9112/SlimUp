@@ -1,0 +1,10 @@
+# 图片资源目录
+# 请在微信开发者工具中添加以下图标文件：
+# - home.png / home-active.png (首页图标)
+# - camera.png / camera-active.png (打卡图标)  
+# - history.png / history-active.png (记录图标)
+# - user.png / user-active.png (我的图标)
+# - default-avatar.png (默认头像)
+
+# 图标尺寸建议: 81x81 px
+# 格式: PNG (支持透明)
