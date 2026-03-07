@@ -1,0 +1,221 @@
+{
+  "wizard": {
+    "lastRunAt": "2026-03-06T06:45:25.331Z",
+    "lastRunVersion": "2026.3.3",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
+  },
+  "models": {
+    "providers": {
+      "siliconflow": {
+        "baseUrl": "https://api.siliconflow.cn/v1",
+        "apiKey": "sk-dkvzyrdbwoclrgqxiihonmydssttupkhczzcnsfgpwwstjom",
+        "api": "openai-completions",
+        "models": [
+          {
+            "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+            "name": "通义千问3",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "Pro/zai-org/GLM-5",
+            "name": "智普-5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "Pro/moonshotai/Kimi-K2.5",
+            "name": "kimi-2.5",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "Pro/MiniMaxAI/MiniMax-M2.1",
+            "name": "minimax-2.1",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          },
+          {
+            "id": "Pro/deepseek-ai/DeepSeek-R1",
+            "name": "DeepSeek R1",
+            "reasoning": false,
+            "input": [
+              "text"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 200000,
+            "maxTokens": 8192
+          }
+        ]
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "siliconflow/Pro/moonshotai/Kimi-K2.5",
+        "fallbacks": [
+          "siliconflow/Pro/MiniMaxAI/MiniMax-M2.1",
+          "siliconflow/Pro/zai-org/GLM-5",
+          "siliconflow/Pro/deepseek-ai/DeepSeek-R1",
+          "siliconflow/Qwen/Qwen3-Coder-30B-A3B-Instruct"
+        ]
+      },
+      "models": {
+        "siliconflow/Pro/moonshotai/Kimi-K2.5": {
+          "alias": "kimi2.5"
+        },
+        "siliconflow/Pro/MiniMaxAI/MiniMax-M2.1": {
+          "alias": "minimax"
+        },
+        "siliconflow/Pro/zai-org/GLM-5": {
+          "alias": "glm5"
+        },
+        "siliconflow/Pro/deepseek-ai/DeepSeek-R1": {
+          "alias": "deepseek"
+        },
+        "siliconflow/Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+          "alias": "Qwen3-30b"
+        }
+      },
+      "workspace": "/home/0668000862/.openclaw/workspace",
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "tools": {
+    "profile": "messaging"
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto",
+    "restart": true,
+    "ownerDisplay": "raw"
+  },
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "hooks": {
+    "internal": {
+      "enabled": true,
+      "entries": {
+        "boot-md": {
+          "enabled": true
+        },
+        "bootstrap-extra-files": {
+          "enabled": true
+        },
+        "command-logger": {
+          "enabled": true
+        },
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "channels": {
+    "feishu": {
+      "enabled": true,
+      "appId": "cli_a90326337eb85cba",
+      "appSecret": "WbgYszZeRQE7PgRB7TWEbbh2nJuCzYKh",
+      "connectionMode": "websocket",
+      "domain": "feishu",
+      "groupPolicy": "open"
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "6bd6442d241eabeb641dd4b10b50f936ba403ce10171fa2c"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "nodes": {
+      "denyCommands": [
+        "camera.snap",
+        "camera.clip",
+        "screen.record",
+        "contacts.add",
+        "calendar.add",
+        "reminders.add",
+        "sms.send"
+      ]
+    }
+  },
+  "plugins": {
+    "load": {
+      "paths": [
+        "/data/openclaw/extensions/feishu"
+      ]
+    },
+    "entries": {
+      "feishu": {
+        "enabled": true
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.3.3",
+    "lastTouchedAt": "2026-03-06T06:45:25.377Z"
+  }
+}
